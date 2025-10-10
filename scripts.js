@@ -26,7 +26,19 @@ function addR() {
 
 // Add a column
 function addC() {
-    alert("Clicked Add Col"); // Replace this line with your code.
+    //if no row add row
+    if (numRows == 0) {
+        numRows = 1;
+    }
+
+    // Add cells to the new row
+    for (let i = 0; i < numRow; i++) {
+        const cell = document.createElement("td");
+        row.appendChild(cell);
+    }
+
+    rows[r].appendChild(cell);
+    numRows++;
 }
 
 // Remove a row
