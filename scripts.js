@@ -3,12 +3,25 @@ let numRows = 0;
 let numCols = 0;
 let colorSelected;
 
-
+const grid = document.getElementById("grid");
+const row = document.createElement("tr");
 
 // Add a row
 function addR() {
-    const grid = document.getElementById("grid");
-    const row = document.createElement("tr");
+    
+    // if no cols make 1 col
+    if (numCols == 0) {
+        numCols = 1;
+    }
+
+    // Add cells to the new row
+    for (let i = 0; i < numCols; i++) {
+        const cell = document.createElement("td");
+        row.appendChild(cell);
+    }
+
+    grid.appendChild(row);
+    numRows++;
 }
 
 // Add a column
