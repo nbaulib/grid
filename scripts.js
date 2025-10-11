@@ -37,12 +37,34 @@ function addC() {
 
 // Remove a row
 function removeR() {
+    if (numRows == 0) {
+        alert("Nothing to Remove");
+        numCols = 0;
+    };
+
     grid.deleteRow(-1);
+    numRows--;
+
+    // prevents negative nums
+    if (numRows <= 0) {
+        numRows = 0;
+    }
 }
 
 // Remove a column
 function removeC() {
-    alert("Clicked Remove Col"); // Replace this line with your code.
+    if (numCols == 0) {
+        alert("Nothing to Remove");
+        numRows = 0;
+    };
+
+    const rows = grid.getElementsByTagName("tr");
+    for (let i = 0; i < rows.length; i++) {
+        // opposire of addC
+        rows[i].deleteCell(-1);
+    }
+
+    numCols--;
 }
 
 // Set global variable for selected color
