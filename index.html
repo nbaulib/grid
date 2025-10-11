@@ -9,6 +9,8 @@
 </head>
 
 <body>
+    <h1>Grid</h1>
+
     <!-- Menu Buttons -->
     <button onclick="addR()">Add Row</button>
     <button onclick="addC()">Add Col</button>
@@ -21,14 +23,14 @@
 
     <select onchange="selectColor()" id="selectedColorId">
         <option value="SELECT">SELECT</option>
-        <option value="Red">Red</option>
-        <option value="Blue">Blue</option>
-        <option value="Green">Green</option>
-        <option value="Yellow">Yellow</option>
+        <option value="#8CB369">Green</option>
+        <option value="#F4E285">Yellow</option>
+        <option value="#F4A259">Orange</option>
+        <option value="#BC4B51">Red</option>
     </select>
 
     <div>
-        <p>Grid: <span id="label"></span></p>
+        <p><span id="label"></span></p>
     </div>
 
     <table id="grid">
