@@ -1,7 +1,12 @@
+body {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 tr,td{
     border:1px;
     border-style: solid;
 }
+
 td{
     height: 50px;
     width: 50px;
