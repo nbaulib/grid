@@ -4,41 +4,38 @@ let numCols = 0;
 let colorSelected;
 
 const grid = document.getElementById("grid");
-const row = document.createElement("tr");
 
 // Add a row
 function addR() {
-    
+
     // if no cols make 1 col
     if (numCols == 0) {
         numCols = 1;
     }
 
-    // Add cells to the new row
-    for (let i = 0; i < numCols; i++) {
-        const cell = document.createElement("td");
-        row.appendChild(cell);
-    }
+    const row = grid.insertRow();
 
-    grid.appendChild(row);
+    for (let i = 0; i < numCols; i++) {
+        row.insertCell();
+    }
     numRows++;
 }
 
 // Add a column
 function addC() {
-    //if no row add row
-    if (numRows == 0) {
-        numRows = 1;
+    const rows = grid.getElementsByTagName("tr");
+
+    // if no rows add row
+    if (numRows === 0) {
+        addR();
+        return;
     }
 
-    // Add cells to the new row
-    for (let i = 0; i < numRow; i++) {
-        const cell = document.createElement("td");
-        row.appendChild(cell);
+    for (let i = 0; i < rows.length; i++) {
+        rows[i].insertCell;
     }
 
-    rows[r].appendChild(cell);
-    numRows++;
+    numCols++;
 }
 
 // Remove a row
