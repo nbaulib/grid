@@ -4,39 +4,76 @@ let numCols = 0;
 let colorSelected;
 
 const grid = document.getElementById("grid");
-const row = document.createElement("tr");
+
+// when any button is clicked update
+onclick = (event) => { 
+    document.getElementById("label").textContent = ` ${numRows} × ${numCols}`;
+}
 
 // Add a row
 function addR() {
-    
     // if no cols make 1 col
     if (numCols == 0) {
         numCols = 1;
     }
 
-    // Add cells to the new row
+    const row = grid.insertRow();
     for (let i = 0; i < numCols; i++) {
-        const cell = document.createElement("td");
-        row.appendChild(cell);
+        row.insertCell();
     }
-
-    grid.appendChild(row);
     numRows++;
 }
 
 // Add a column
 function addC() {
-    alert("Clicked Add Col"); // Replace this line with your code.
+    // if no rows add row
+    if (numRows === 0) {
+        addR();
+        return;
+    }
+
+    const rows = grid.getElementsByTagName("tr");
+    for (let i = 0; i < rows.length; i++) {
+        rows[i].insertCell();
+    }
+
+    numCols++;
 }
 
 // Remove a row
 function removeR() {
-    alert("Clicked Remove Row"); // Replace this line with your code.
+
+    grid.deleteRow(-1);
+    numRows--;
+
+    // reset cols
+    if (numRows <= 0) {
+        numRows = 0;
+        numCols = 0;
+    }
 }
 
 // Remove a column
 function removeC() {
-    alert("Clicked Remove Col"); // Replace this line with your code.
+
+    const rows = grid.getElementsByTagName("tr");
+    for (let i = 0; i < rows.length; i++) {
+        // opposite of addC
+        rows[i].deleteCell(-1);
+    }
+
+    numCols--;
+
+    // resets grid values
+    if (numCols <= 0) {
+        numCols = 0;
+        numRows = 0;
+
+        // deletes all rows until 0
+        while (grid.rows.length > 0) {
+            grid.deleteRow(0);
+        }
+    }
 }
 
 // Set global variable for selected color
