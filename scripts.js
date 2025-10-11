@@ -6,7 +6,7 @@ let colorSelected;
 const grid = document.getElementById("grid");
 
 // when any button is clicked update
-onclick = (event) => { 
+onclick = (event) => {
     document.getElementById("label").textContent = ` ${numRows} × ${numCols}`;
 }
 
@@ -84,15 +84,30 @@ function selectColor() {
 
 // Fill all uncolored cells
 function fillU() {
-    alert("Clicked Fill All Uncolored"); // Replace this line with your code.
+    const cells = grid.getElementsByTagName("td");
+
+    // set background if no style OR if clearer
+    for (let i = 0; i < cells.length; i++) {
+        if (!cells[i].style.backgroundColor || cells[i].style.backgroundColor == "initial") {
+            cells[i].style.backgroundColor = colorSelected;
+        }
+    }
 }
 
 // Fill all cells
 function fillAll() {
-    alert("Clicked Fill All"); // Replace this line with your code.
+    const cells = grid.getElementsByTagName("td");
+
+    for (let i = 0; i < cells.length; i++) {
+        cells[i].style.backgroundColor = colorSelected;
+    }
 }
 
 // Clear all cells
 function clearAll() {
-    alert("Clicked Clear All"); // Replace this line with your code.
+    const cells = grid.getElementsByTagName("td");
+
+    for (let i = 0; i < cells.length; i++) {
+        cells[i].style.backgroundColor = "initial";
+    }
 }
