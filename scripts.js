@@ -5,6 +5,11 @@ let colorSelected;
 
 const grid = document.getElementById("grid");
 
+// when any button is clicked update
+onclick = (event) => { 
+    document.getElementById("label").textContent = ` ${numRows} × ${numCols}`;
+}
+
 // Add a row
 function addR() {
     // if no cols make 1 col
@@ -39,15 +44,16 @@ function addC() {
 function removeR() {
     if (numRows == 0) {
         alert("Nothing to Remove");
-        numCols = 0;
+        return;
     };
 
     grid.deleteRow(-1);
     numRows--;
 
-    // prevents negative nums
+    // reset cols
     if (numRows <= 0) {
         numRows = 0;
+        numCols = 0;
     }
 }
 
@@ -55,16 +61,21 @@ function removeR() {
 function removeC() {
     if (numCols == 0) {
         alert("Nothing to Remove");
-        numRows = 0;
-    };
+        return;
+    }
 
     const rows = grid.getElementsByTagName("tr");
     for (let i = 0; i < rows.length; i++) {
-        // opposire of addC
+        // opposite of addC
         rows[i].deleteCell(-1);
     }
 
     numCols--;
+
+    if (numCols <= 0) {
+        numCols = 0;
+        numRows = 0;
+    }
 }
 
 // Set global variable for selected color
