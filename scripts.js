@@ -64,11 +64,12 @@ function removeC() {
 
     numCols--;
 
+    // resets grid values
     if (numCols <= 0) {
         numCols = 0;
         numRows = 0;
 
-        // smdn
+        // deletes all rows until 0
         while (grid.rows.length > 0) {
             grid.deleteRow(0);
         }
