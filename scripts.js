@@ -7,14 +7,12 @@ const grid = document.getElementById("grid");
 
 // Add a row
 function addR() {
-
     // if no cols make 1 col
     if (numCols == 0) {
         numCols = 1;
     }
 
     const row = grid.insertRow();
-
     for (let i = 0; i < numCols; i++) {
         row.insertCell();
     }
@@ -23,16 +21,15 @@ function addR() {
 
 // Add a column
 function addC() {
-    const rows = grid.getElementsByTagName("tr");
-
     // if no rows add row
     if (numRows === 0) {
         addR();
         return;
     }
 
+    const rows = grid.getElementsByTagName("tr");
     for (let i = 0; i < rows.length; i++) {
-        rows[i].insertCell;
+        rows[i].insertCell();
     }
 
     numCols++;
@@ -40,7 +37,7 @@ function addC() {
 
 // Remove a row
 function removeR() {
-    alert("Clicked Remove Row"); // Replace this line with your code.
+    grid.deleteRow(-1);
 }
 
 // Remove a column
