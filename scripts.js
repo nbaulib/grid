@@ -5,7 +5,7 @@ let colorSelected;
 
 const grid = document.getElementById("grid");
 
-// when any button is clicked update
+// when anything is clicked update
 onclick = (event) => {
     document.getElementById("label").textContent = ` ${numRows} × ${numCols}`;
 }
