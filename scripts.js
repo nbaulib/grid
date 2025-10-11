@@ -85,7 +85,7 @@ function selectColor() {
 // Fill all uncolored cells
 function fillU() {
     const cells = grid.getElementsByTagName("td");
-    
+
     // set background if no style
     for (let i = 0; i < cells.length; i++) {
         if (!cells[i].style.backgroundColor) {
@@ -96,7 +96,11 @@ function fillU() {
 
 // Fill all cells
 function fillAll() {
-    alert("Clicked Fill All"); // Replace this line with your code.
+    const cells = grid.getElementsByTagName("td");
+
+    for (let i = 0; i < cells.length; i++) {
+        cells[i].style.backgroundColor = colorSelected;
+    }
 }
 
 // Clear all cells
