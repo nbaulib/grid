@@ -10,6 +10,13 @@ onclick = (event) => {
     document.getElementById("label").textContent = ` ${numRows} × ${numCols}`;
 }
 
+// fill single cell
+function colorCell(cell) {
+    cell.onclick = function () {
+        cell.style.backgroundColor = colorSelected;
+    };
+}
+
 // Add a row
 function addR() {
     // if no cols make 1 col
@@ -19,7 +26,8 @@ function addR() {
 
     const row = grid.insertRow();
     for (let i = 0; i < numCols; i++) {
-        row.insertCell();
+        const cell = row.insertCell();
+        colorCell(cell);
     }
     numRows++;
 }
@@ -34,7 +42,8 @@ function addC() {
 
     const rows = grid.getElementsByTagName("tr");
     for (let i = 0; i < rows.length; i++) {
-        rows[i].insertCell();
+        const cell = rows[i].insertCell();
+        colorCell(cell);
     }
 
     numCols++;
@@ -79,7 +88,6 @@ function removeC() {
 // Set global variable for selected color
 function selectColor() {
     colorSelected = document.getElementById("selectedColorId").value;
-    console.log(colorSelected);
 }
 
 // Fill all uncolored cells
