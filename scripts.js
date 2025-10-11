@@ -42,10 +42,6 @@ function addC() {
 
 // Remove a row
 function removeR() {
-    if (numRows == 0) {
-        alert("Nothing to Remove");
-        return;
-    };
 
     grid.deleteRow(-1);
     numRows--;
@@ -59,10 +55,6 @@ function removeR() {
 
 // Remove a column
 function removeC() {
-    if (numCols == 0) {
-        alert("Nothing to Remove");
-        return;
-    }
 
     const rows = grid.getElementsByTagName("tr");
     for (let i = 0; i < rows.length; i++) {
@@ -75,6 +67,11 @@ function removeC() {
     if (numCols <= 0) {
         numCols = 0;
         numRows = 0;
+
+        // smdn
+        while (grid.rows.length > 0) {
+            grid.deleteRow(0);
+        }
     }
 }
 
