@@ -86,7 +86,7 @@ function selectColor() {
 function fillU() {
     const cells = grid.getElementsByTagName("td");
 
-    // set background if no style
+    // set background if no style OR if clearer
     for (let i = 0; i < cells.length; i++) {
         if (!cells[i].style.backgroundColor || cells[i].style.backgroundColor == "initial") {
             cells[i].style.backgroundColor = colorSelected;
