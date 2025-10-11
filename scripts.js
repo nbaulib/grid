@@ -88,7 +88,7 @@ function fillU() {
 
     // set background if no style
     for (let i = 0; i < cells.length; i++) {
-        if (!cells[i].style.backgroundColor) {
+        if (!cells[i].style.backgroundColor || cells[i].style.backgroundColor == "initial") {
             cells[i].style.backgroundColor = colorSelected;
         }
     }
